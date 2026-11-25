@@ -31,17 +31,22 @@
     standard settings, and any notes as Markdown files in a “Desco Notes” folder in
     your Documents. We never receive it, and it is never uploaded to us or anyone
     else.</p>
-    <p>If you buy a license, Desco also keeps a small local activation record — your
-    order email and a redacted reference to your license key — in the app’s support
-    folder, so you have your own proof of purchase for any payment dispute. This stays
-    on your Mac.</p>
+    <p>If you buy a license, Desco also keeps a small local activation record in the app’s
+    support folder, so you have your own proof of purchase for any payment dispute. It
+    holds time stamps, whether the action used Dodo’s test or live system, a one-way
+    fingerprint of your license key (never the key itself), Dodo’s license and customer
+    reference numbers, your order email, and a short device label (your Mac’s model plus
+    a few characters of the hashed hardware ID). This file stays on your Mac. Desco also
+    keeps its encrypted license state there, and an inactive copy of a license state it
+    replaced, so a mistaken reset can be undone by hand.</p>
     <p>Desco can also write diagnostic logs to that support folder. They never leave
     your Mac on their own; if you report a bug, you decide whether to share them.</p>
 
     <h2>What leaves your Mac</h2>
     <p>Desco has no servers of its own and never uploads the data you create. A free,
     unlicensed copy makes no license-related network calls at all. In total, only
-    these requests ever leave your Mac:</p>
+    these requests ever leave your Mac — the first is for everyone, the other three
+    only if you hold a paid license:</p>
     <ul>
       <li><strong>Software updates (Sparkle).</strong> By default Desco checks for new
       versions automatically: it periodically fetches a version feed to see whether a
@@ -59,10 +64,16 @@
       <li><strong>License re-validation (paid licenses only).</strong> So that refunds,
       chargebacks, and seat deactivations can take effect, a license that was activated
       online re-confirms itself with Dodo Payments from time to time — roughly every
-      two weeks, when you launch the app. This sends only the license key and the
+      two weeks, when you launch the app, after your Mac wakes, or once a day while the app runs. This sends only the license key and the
       activation identifier Dodo issued for this Mac when it was activated; nothing new and
       nothing personal. Free,
       time-unlocked, and offline-code users are never contacted this way.</li>
+      <li><strong>Freeing a license (only if you free it).</strong> When you choose “Free
+      this license” in Desco, or an IT administrator’s profile that supplied the license is
+      removed or a release is requested, Desco asks Dodo Payments to release this Mac’s
+      seat. If Desco rejects a license key that does not belong to Desco, it releases the
+      seat that attempt created. These requests carry only the license key and the
+      activation identifier; nothing else.</li>
     </ul>
 
     <h2>No tracking, no third-party analytics, no accounts</h2>
