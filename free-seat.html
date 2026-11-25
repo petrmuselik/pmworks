@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free a seat — Desco</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="index.html"><img src="images/pmworks-logo.jpg" alt="PMWorks — Productivity by design" /></a>
+    <nav>
+      <a href="download.html">Download</a>
+      <a href="https://github.com/petrmuselik/pmworks/discussions">Discussions</a>
+    </nav>
+  </header>
+
+  <main class="legal">
+    <h1>Free a seat</h1>
+    <p>Use this when you can no longer open Desco on the Mac that held your license (for example it was erased
+    or replaced), but you saved your <strong>license key</strong> and <strong>activation ID</strong> — Desco showed
+    both when you activated, and in Settings → License. Freeing the seat lets you activate the same key on another Mac.</p>
+    <p class="muted">If Desco still works on that Mac, free it there instead: Settings → License → Advanced.
+    A key can be freed and re-activated up to 3 times in any 12 months; this is offered on a best-effort basis and
+    is not guaranteed. Without the activation ID a seat cannot be freed.</p>
+
+    <form id="f">
+      <p><label>License key<br /><input id="key" size="44" autocomplete="off" required /></label></p>
+      <p><label>Activation ID (starts with <code>lki_</code>)<br /><input id="inst" size="44" autocomplete="off" required /></label></p>
+      <p><button type="submit">Free this seat</button></p>
+    </form>
+    <p id="out" role="status"></p>
+    <p class="muted">Your browser sends the key and activation ID straight to Dodo Payments; this website does not receive them.</p>
+  </main>
+
+  <footer class="site">
+    <p>© 2026 Petr Muselík · PMWorks</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="terms.html">Terms &amp; License</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refunds.html">Refunds</a>
+      <a href="manage.html">Manage license</a>
+    </nav>
+  </footer>
+
+  <script>
+    // Calls Dodo's public license endpoint from the browser (it needs no secret and allows this
+    // site as an origin). ?test=1 uses Dodo's test environment, for our own checks.
+    var HOST = new URLSearchParams(location.search).get("test") === "1"
+      ? "https://test.dodopayments.com" : "https://live.dodopayments.com";
+    document.getElementById("f").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var out = document.getElementById("out");
+      out.textContent = "Working…";
+      fetch(HOST + "/licenses/deactivate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          license_key: document.getElementById("key").value.trim(),
+          license_key_instance_id: document.getElementById("inst").value.trim()
+        })
+      }).then(function (r) {
+        if (r.status === 200) out.textContent = "Done — the seat is free. You can now activate the same key on another Mac.";
+        else if (r.status === 403) out.textContent = "That activation ID doesn’t belong to this key (or the seat was already freed). Check both values.";
+        else if (r.status === 404) out.textContent = "That license key wasn’t recognized.";
+        else out.textContent = "Dodo returned an unexpected answer (" + r.status + "). Please try again later.";
+      }).catch(function () {
+        out.textContent = "Couldn’t reach Dodo. Check your connection and try again.";
+      });
+    });
+  </script>
+</body>
+</html>
