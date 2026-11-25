@@ -180,3 +180,15 @@ footer.site nav { display: flex; gap: 16px; flex-wrap: wrap; }
   .products { grid-template-columns: 1fr 1fr; }
   .card.featured { grid-column: 1 / -1; }
 }
+
+/* Product demo video (poster only until played; metadata preload keeps page loads light). */
+video.demo {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 12px 0 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #000;
+}
