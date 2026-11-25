@@ -42,7 +42,9 @@
       <li>No dialog is shown to the user. If a Mac cannot reach Dodo for 90 days the license pauses (free version) and comes back automatically at the next successful check. Allow <code>live.dodopayments.com</code> through your firewall or proxy.</li>
       <li>Seats: a reimaged Mac activates again and uses another seat, so free the seat first. Three tools help:
         <ul>
-          <li><strong>Pre-reimage script:</strong> run <code>open "desco://release-license"</code> as the logged-in user. Desco frees its seat silently (internet needed). It is honoured only on a Mac whose key is forced by your profile.</li>
+          <li><strong>Pre-reimage script:</strong> as the logged-in user, run
+          <code>open "desco://release-license?token=$(printf 'desco-release|%s' "$KEY" | shasum -a 256 | cut -c1-16)"</code>
+          where <code>$KEY</code> is your license key. Desco frees its seat silently (internet needed). The token proves the request comes from someone who holds the key, so a web page cannot trigger it; it is honoured only on a Mac whose key is forced by your profile and whose active license is that key.</li>
           <li><strong>Profile removal:</strong> if you remove the profile, Desco frees the seat it got from it at its next launch.</li>
           <li><strong>Inventory:</strong> each managed Mac stores its activation ID as the preference <code>ManagedLicenseActivationID</code> (for example <code>defaults read dev.petrmuselik.desco ManagedLicenseActivationID</code> for the user). Collect it with your MDM’s inventory scripts; with the key and an ID you can free any lost Mac’s seat on the <a href="free-seat.html">Free a seat</a> page.</li>
         </ul>
