@@ -44,7 +44,20 @@
   <main>
     <section class="hero">
       <h1>Buy Desco</h1>
-      <p class="lede">Purchasing opens soon. Desco is in closed beta — thanks for your interest!</p>
+      <p class="lede">Desco is free to use. A one-time license unlocks all 16 desktops right away — pay once, keep forever.</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Edition</th><th>Macs</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>Single</td><td>1</td><td>$9.99</td></tr>
+            <tr><td>Personal</td><td>3</td><td>$19.99</td></tr>
+            <tr><td>Family</td><td>10</td><td>$49.99</td></tr>
+            <tr><td>Company</td><td>100</td><td>$299.99</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Prices include any applicable VAT or sales tax. Payments are handled by Dodo Payments, our Merchant of Record. See <a href="../editions.html">Editions</a>, <a href="../terms.html">Terms</a> and <a href="../refunds.html">Refunds</a>.</p>
+      <p id="buttons"></p>
       <video class="demo" controls playsinline preload="metadata" poster="../media/desco-intro-poster.jpg">
         <source src="../media/desco-intro.mp4" type="video/mp4" />
         Your browser can’t play this video.
@@ -53,5 +66,22 @@
       <p>Questions or feedback? Join the <a href="https://github.com/petrmuselik/pmworks/discussions">Discussions</a>.</p>
     </section>
   </main>
+  <script>
+    // Show a Buy button for every edition whose checkout link is set (see CHECKOUT_URLS above).
+    (function () {
+      var names = { single: "Single", personal: "Personal", family: "Family", company: "Company" };
+      var box = document.getElementById("buttons"), any = false;
+      Object.keys(names).forEach(function (t) {
+        if (CHECKOUT_URLS[t]) {
+          any = true;
+          var a = document.createElement("a");
+          a.className = "btn"; a.href = CHECKOUT_URLS[t]; a.textContent = "Buy " + names[t] + " →";
+          box.appendChild(a); box.appendChild(document.createTextNode(" "));
+        }
+      });
+      if (!any) box.textContent = "Checkout links appear here as soon as payments are switched on.";
+    })();
+  </script>
+
 </body>
 </html>
