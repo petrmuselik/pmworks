@@ -29,6 +29,8 @@
               <key>mcx_preference_settings</key>
               <dict>
                 <key>LicenseKey</key><string>PUT-YOUR-LICENSE-KEY-HERE</string>
+                <!-- Optional: shown as "Thank you! <name> 💛" on Macs licensed through this profile. -->
+                <key>LicensedTo</key><string>Your Company Name</string>
               </dict>
             </dict>
           </array>
