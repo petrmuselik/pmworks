@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://petrmuselik.github.io/pmworks/sitemap.xml
