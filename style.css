@@ -234,3 +234,15 @@ header.site nav a:hover { background: var(--accent); border-color: var(--accent-
 .inline-mail { height: 1.25em; width: auto; vertical-align: -0.28em; }
 
 code { background: var(--panel-2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* Small screens */
+@media (max-width: 600px) {
+  header.site, footer.site { flex-wrap: wrap; gap: 12px; padding: 16px; }
+  main { padding: 16px 16px 40px; }
+  header.site nav a { padding: 5px 10px; }
+  code { white-space: normal; overflow-wrap: anywhere; }
+  .hero .cta .btn { width: 100%; text-align: center; }
+  .feature img { height: auto; max-height: 190px; }
+  .feature:first-child img { max-width: 100%; }
+}
+img, video { max-width: 100%; }
