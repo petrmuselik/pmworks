@@ -3,8 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PMWorks — software by Petr Muselík</title>
-  <meta name="description" content="PMWorks builds small, focused tools. The first is Desco, a menu-bar manager for macOS Spaces — name, color, and jump between your desktops." />
+  <title>Desco — name your macOS desktops · PMWorks</title>
+  <meta name="description" content="Desco names and colors your macOS desktops (Spaces), shows them in the menu bar and lets you jump straight to the right one. Free for macOS 13+." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PMWorks" />
+  <meta property="og:title" content="Desco — name your macOS desktops" />
+  <meta property="og:description" content="See your desktops at a glance and jump to the right one. Free for macOS 13+; a one-time license unlocks all 16." />
+  <meta property="og:url" content="https://petrmuselik.github.io/pmworks/" />
+  <meta property="og:image" content="https://petrmuselik.github.io/pmworks/images/desco-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Desco — name your macOS desktops" />
+  <meta name="twitter:description" content="See your desktops at a glance and jump to the right one. Free for macOS 13+." />
+  <meta name="twitter:image" content="https://petrmuselik.github.io/pmworks/images/desco-card.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -18,30 +28,59 @@
 
   <main>
     <section class="hero">
-      <h1>Small, sharp tools.</h1>
-      <p class="lede">PMWorks builds focused tools, one at a time. The first is <strong>Desco</strong>, with more on the way.</p>
+      <h1>Name your macOS desktops.</h1>
+      <p class="lede"><strong>Desco</strong> gives every desktop a name and a color, shows them in the menu bar and jumps to the right one in a click &mdash; no more hunting through Mission Control.</p>
+      <p class="cta">
+        <a class="btn" href="download.html">Download for free</a>
+        <a class="btn ghost" href="buy/">Buy a license &mdash; from $9.99</a>
+      </p>
+      <p class="muted small">macOS 13 (Ventura) or later &middot; Apple silicon &amp; Intel &middot; signed &amp; notarized &middot; updates itself</p>
     </section>
 
-    <section class="products">
-      <article class="card featured">
-        <div class="card-head">
-          <h2>Desco</h2>
-          <span class="badge">macOS 13+</span>
-        </div>
-        <video class="demo" controls playsinline preload="metadata" poster="media/desco-promotion-poster.jpg">
-          <source src="media/desco-promotion-720p.mp4" type="video/mp4" />
-          Your browser can’t play this video.
-        </video>
-        <p class="muted"><a href="https://youtu.be/tpJ_U80c098">Watch on YouTube</a> · <a href="media/desco-promotion-1080p.mp4" download>Download the original video (1080p, 25 MB)</a></p>
-        <p>A menu-bar manager for macOS Spaces. Give your desktops names and colors, see them at a glance, and jump straight to the one you want — without hunting through Mission Control.</p>
-        <p class="muted">Free to download for macOS 13 (Ventura) or later, Apple silicon or Intel. A one-time license unlocks all 16 desktops right away — see <a href="editions.html">Editions</a>. Bug reports and feature requests are open in <a href="https://github.com/petrmuselik/pmworks/discussions">Discussions</a>.</p>
-        <a class="btn" href="download.html">Download page →</a>
-        <p class="muted">Deploying to many Macs? See <a href="mdm.html">MDM deployment for IT admins</a>.</p>
-      </article>
+    <section class="demo-wrap">
+      <video class="demo" controls playsinline preload="metadata" poster="media/desco-promotion-poster.jpg">
+        <source src="media/desco-promotion-720p.mp4" type="video/mp4" />
+        Your browser can’t play this video.
+      </video>
+      <p class="muted small"><a href="https://youtu.be/tpJ_U80c098">Watch on YouTube</a> &middot; <a href="media/desco-promotion-1080p.mp4" download>Download the original video (1080p, 25 MB)</a></p>
+    </section>
 
+    <section class="features">
+      <article class="feature">
+        <img src="images/desco-bar.png" alt="Desco's menu-bar strip with ten named desktops" />
+        <h3>Every desktop, named</h3>
+        <p>Names and colors in the menu bar. The current desktop stands out; click any name to switch.</p>
+      </article>
+      <article class="feature">
+        <img src="images/desco-window-label.png" alt="A large floating desktop label reading APIsD" />
+        <h3>Labels you can’t miss</h3>
+        <p>A floating label on each desktop, and in Mission Control too, so you always know where you are.</p>
+      </article>
+      <article class="feature">
+        <img src="images/desco-desktop-map.png" alt="Desco's desktop map with two displays" />
+        <h3>A map of all your desktops</h3>
+        <p>See every desktop on every display at once, or type a name to jump straight to it.</p>
+      </article>
+      <article class="feature">
+        <img src="images/desco-note.png" alt="Desco's note editor attached to a desktop" />
+        <h3>A note on each desktop</h3>
+        <p>Lists, links and headings, kept as plain Markdown files. Each context remembers what it is for.</p>
+      </article>
+    </section>
+
+    <section class="pricing card">
+      <h2>Free to start. Pay once.</h2>
+      <p>Desco is free, with 4 desktops that grow over time. A one-time license unlocks all 16 right away &mdash; no subscription, free updates.</p>
+      <p class="muted">Single $9.99 &middot; Personal (3 Macs) $19.99 &middot; Family (10) $49.99 &middot; Company (100) $299.99 &mdash; see <a href="editions.html">Editions</a> or <a href="buy/">Buy</a>.</p>
+      <p class="muted">Deploying to many Macs? See <a href="mdm.html">MDM deployment for IT admins</a>. Bug reports and ideas: <a href="https://github.com/petrmuselik/pmworks/discussions">Discussions</a>.</p>
+    </section>
+
+    <section class="more">
+      <h2>More from PMWorks</h2>
+      <p class="muted">PMWorks builds small, focused tools, one at a time. Desco is the first.</p>
       <article class="card soon">
         <div class="card-head">
-          <h2>Desco Lite</h2>
+          <h3>Desco Lite</h3>
           <span class="badge muted-badge">Planned</span>
         </div>
         <p>A lighter take on Desco. Details to come.</p>

@@ -192,3 +192,18 @@ video.demo {
   border: 1px solid var(--border);
   background: #000;
 }
+
+/* Home page */
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 8px; }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.small { font-size: 14px; }
+.demo-wrap { margin: 8px 0 24px; }
+.features { display: grid; gap: 20px; grid-template-columns: 1fr; margin: 8px 0 28px; }
+.feature { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.feature img { display: block; max-width: 100%; max-height: 190px; width: auto; height: auto; margin: 0 auto 14px; border-radius: 8px; }
+.feature h3 { margin: 0 0 6px; font-size: 18px; }
+.feature p { margin: 0; color: var(--muted); }
+.pricing h2, .more h2 { margin-top: 0; }
+.more { margin-top: 28px; }
+.more h3 { margin: 0; font-size: 20px; }
+@media (min-width: 720px) { .features { grid-template-columns: 1fr 1fr; } }
