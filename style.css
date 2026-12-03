@@ -230,3 +230,7 @@ header.site nav a:hover { background: var(--accent); border-color: var(--accent-
 
 .privacy-line { margin: 22px 0 8px; color: var(--muted); }
 .privacy-line strong { color: var(--text); }
+
+.inline-mail { height: 1.25em; width: auto; vertical-align: -0.28em; }
+
+code { background: var(--panel-2); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
