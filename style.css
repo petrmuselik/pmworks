@@ -206,7 +206,15 @@ video.demo {
 .pricing h2, .more h2 { margin-top: 0; }
 .more { margin-top: 28px; }
 .more h3 { margin: 0; font-size: 20px; }
-@media (min-width: 720px) { .features { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 720px) {
+  .features { grid-template-columns: 1fr 1fr; }
+  .feature:first-child { grid-column: 1 / -1; }
+}
+/* Equal-height image boxes so headings and texts line up across cards. */
+.feature { display: flex; flex-direction: column; }
+.feature img { height: 170px; width: 100%; max-height: none; object-fit: contain; object-position: center; }
+.feature:first-child img { height: auto; max-width: 524px; width: 100%; align-self: center; }
+
 
 /* Header links: clearly clickable on every page */
 header.site nav { display: flex; gap: 10px; }
