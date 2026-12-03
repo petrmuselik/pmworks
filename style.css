@@ -200,10 +200,15 @@ video.demo {
 .demo-wrap { margin: 8px 0 24px; }
 .features { display: grid; gap: 20px; grid-template-columns: 1fr; margin: 8px 0 28px; }
 .feature { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-.feature img { display: block; max-width: 100%; max-height: 190px; width: auto; height: auto; margin: 0 auto 14px; border-radius: 8px; }
+.feature img { display: block; max-width: 100%; max-height: 150px; width: auto; height: auto; margin: 0 auto 14px; border-radius: 8px; }
 .feature h3 { margin: 0 0 6px; font-size: 18px; }
 .feature p { margin: 0; color: var(--muted); }
 .pricing h2, .more h2 { margin-top: 0; }
 .more { margin-top: 28px; }
 .more h3 { margin: 0; font-size: 20px; }
-@media (min-width: 720px) { .features { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 720px) { .features { grid-template-columns: repeat(3, 1fr); } }
+
+/* Header links: clearly clickable on every page */
+header.site nav { display: flex; gap: 10px; }
+header.site nav a { color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-weight: 600; }
+header.site nav a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
