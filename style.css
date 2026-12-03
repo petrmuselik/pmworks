@@ -215,12 +215,12 @@ video.demo {
 .more h3 { margin: 0; font-size: 20px; }
 @media (min-width: 720px) {
   .features { grid-template-columns: 1fr 1fr; }
-  .feature:first-child { grid-column: 1 / -1; }
+  .feature.wide { grid-column: 1 / -1; }
 }
 /* Equal-height image boxes so headings and texts line up across cards. */
 .feature { display: flex; flex-direction: column; }
 .feature img { height: 210px; width: 100%; max-height: none; object-fit: contain; object-position: center; }
-.feature:first-child img { height: auto; max-width: 524px; width: 100%; align-self: center; }
+.feature.wide img { height: auto; width: 100%; }
 
 
 /* Header links: clearly clickable on every page */
@@ -243,6 +243,6 @@ code { background: var(--panel-2); border: 1px solid var(--border); border-radiu
   code { white-space: normal; overflow-wrap: anywhere; }
   .hero .cta .btn { width: 100%; text-align: center; }
   .feature img { height: auto; max-height: 190px; }
-  .feature:first-child img { max-width: 100%; }
+  .feature.wide img { width: 100%; }
 }
 img, video { max-width: 100%; }
