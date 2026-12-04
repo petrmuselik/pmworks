@@ -7,4 +7,3 @@ https://petrmuselik.github.io/pmworks/privacy.html
 https://petrmuselik.github.io/pmworks/terms.html
 https://petrmuselik.github.io/pmworks/refunds.html
 https://petrmuselik.github.io/pmworks/acknowledgements.html
-https://petrmuselik.github.io/pmworks/buy/
